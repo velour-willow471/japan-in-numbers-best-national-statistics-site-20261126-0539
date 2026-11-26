@@ -1,0 +1,271 @@
+/* Japan in Numbers — design system.
+   Warm paper background, deep indigo ink, a vermilion accent taken from
+   the Japanese flag's red. System fonts only: nothing to download, so the
+   site works fully offline. */
+
+:root {
+  --paper: #faf7f1;
+  --card: #ffffff;
+  --ink: #1d3557;
+  --ink-soft: #33475f;
+  --muted: #5b6b7f;
+  --line: #d9dee6;
+  --red: #c8102e;
+  --red-dark: #9e0c24;
+  --blue: #2a6f97;
+  --teal: #2a9d8f;
+  --amber: #e9a03b;
+  --green: #1e7d46;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgb(29 53 87 / 0.08), 0 4px 14px rgb(29 53 87 / 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+a { color: var(--blue); }
+a:hover { color: var(--red); }
+
+/* Header ---------------------------------------------------------- */
+
+.site-header {
+  background: var(--ink);
+  color: #fff;
+  border-bottom: 4px solid var(--red);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+.brand:hover { color: #fff; }
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  flex: none;
+}
+
+.brand-text { font-size: 21px; font-weight: 700; line-height: 1.15; }
+.brand-text small { display: block; font-size: 12px; font-weight: 400; color: #b9c4d4; letter-spacing: 0.04em; }
+
+.site-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.site-nav a {
+  color: #dbe3ee;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.site-nav a:hover { background: rgb(255 255 255 / 0.12); color: #fff; }
+.site-nav a.active { background: var(--red); color: #fff; }
+
+/* Page furniture --------------------------------------------------- */
+
+#app { padding: 28px 20px 40px; }
+
+.page-head { margin-bottom: 24px; }
+.page-head h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+.lede { font-size: 18px; color: var(--ink-soft); margin: 0 0 6px; max-width: 72ch; }
+.updated { font-size: 13px; color: var(--muted); margin: 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 24px;
+  margin-bottom: 22px;
+}
+.panel h2 { font-size: 21px; margin: 0 0 12px; }
+.panel h3 { font-size: 17px; margin: 18px 0 8px; }
+.panel p { margin: 0 0 10px; }
+.panel p:last-child { margin-bottom: 0; }
+
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.panel-head h2 { margin-bottom: 8px; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.two-col > div { min-width: 0; }
+
+.facts-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.facts-strip > div {
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.facts-strip span { display: block; font-size: 12px; color: #b9c4d4; text-transform: uppercase; letter-spacing: 0.06em; }
+.facts-strip strong { font-size: 16px; }
+
+/* Indicator cards --------------------------------------------------- */
+
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.card h3 { font-size: 14px; color: var(--muted); margin: 0 0 6px; font-weight: 600; }
+.card .big { font-size: 28px; font-weight: 750; line-height: 1.1; margin: 0 0 4px; letter-spacing: -0.01em; }
+.card .change { font-size: 13px; font-weight: 600; margin: 0 0 8px; }
+.card .change.up { color: var(--green); }
+.card .change.down { color: var(--red); }
+.card .meta { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+.card .note { font-size: 13px; color: var(--ink-soft); margin: 0; }
+
+.stat .big { font-size: 26px; }
+
+/* Charts ------------------------------------------------------------ */
+
+.chart-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.source { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.hint { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+
+svg { max-width: 100%; height: auto; display: block; }
+
+.donut-wrap { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.donut-wrap svg { width: 230px; flex: none; }
+.legend { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.legend li { margin: 6px 0; }
+.legend .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+
+/* Controls ------------------------------------------------------------ */
+
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex: none; }
+.toggle button {
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+.toggle button + button { border-left: 1px solid var(--line); }
+.toggle button.active { background: var(--ink); color: #fff; }
+
+.finder { font-size: 13px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.finder input {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  min-width: 220px;
+}
+.finder input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+
+.btn {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--red);
+  color: #fff;
+  cursor: pointer;
+}
+.btn:hover { background: var(--red-dark); }
+.btn.secondary { background: var(--ink); }
+.btn.secondary:hover { background: #152a47; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 4px; }
+
+.text-link { font-weight: 650; text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+
+/* Tables -------------------------------------------------------------- */
+
+.table-wrap { overflow-x: auto; margin: 12px -4px 0; padding: 0 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--muted); }
+td.num, th .num { text-align: right; font-variant-numeric: tabular-nums; }
+td.num { text-align: right; }
+tbody tr:hover { background: #f3f0ea; }
+th button {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+}
+th button.sorted { color: var(--red); }
+.up { color: var(--green); }
+.down { color: var(--red); }
+
+/* Lists ---------------------------------------------------------------- */
+
+.takeaways { margin: 0; padding-left: 22px; }
+.takeaways li { margin: 10px 0; }
+.methods { margin: 0; padding-left: 22px; }
+.methods li { margin: 10px 0; }
+
+/* Footer ---------------------------------------------------------------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: #f0ece5;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 20px 0 28px;
+}
+.site-footer p { margin: 4px 0; }
+
+/* Phones ------------------------------------------------------------------ */
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .facts-strip { grid-template-columns: repeat(2, 1fr); }
+  .two-col { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  .page-head h1 { font-size: 27px; }
+  .lede { font-size: 16px; }
+  .grid { grid-template-columns: 1fr; }
+  .facts-strip { grid-template-columns: 1fr 1fr; }
+  .panel { padding: 18px; }
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .site-nav a { padding: 7px 9px; font-size: 14px; }
+  .finder input { min-width: 0; flex: 1; }
+  .donut-wrap svg { width: 200px; }
+}
